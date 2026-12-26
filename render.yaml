@@ -1,0 +1,29 @@
+# Render Blueprint – one web service that serves the site and the AI API.
+# Render → New → Blueprint → pick this repo. Fill in the secret values when Render asks.
+services:
+  - type: web
+    name: blueprint-designer
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: "echo 'No build step – plain HTML/CSS/JS and a zero-dependency Node server'"
+    startCommand: node backend/server.mjs
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: QWEN_API_KEY
+        sync: false
+      - key: QWEN_BASE_URL
+        value: https://dashscope-intl.aliyuncs.com/compatible-mode/v1
+      - key: QWEN_MODEL
+        value: qwen-plus
+      - key: AI_DAILY_LIMIT
+        value: "100"
+      - key: AI_ALLOW_GUESTS
+        value: "false"

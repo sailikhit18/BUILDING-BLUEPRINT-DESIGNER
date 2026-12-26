@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0c0e">
+  <meta name="description" content="Blueprint Designer – describe your home, get three checked floor plans, edit them, and walk through them in 3D.">
+  <title>Blueprint Designer — Design your home, wall by wall</title>
+  <link rel="icon" href="css/plan.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="preload" as="image" href="css/story-plot-dusk.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/home.css">
+  <script defer src="js/config.js"></script>
+  <script defer src="js/backend.js"></script>
+  <script defer src="js/catalog.js"></script>
+  <script defer src="js/plan-core.js"></script>
+  <script defer src="js/iso-icons.js"></script>
+  <script defer src="js/template-layouts.js"></script>
+  <script defer src="js/templates.js"></script>
+  <script defer src="js/plan-files.js"></script>
+  <script defer src="js/view3d.js"></script>
+  <script defer src="js/app.js"></script>
+  <script defer src="js/home.js"></script>
+  <script src="js/appearance.js"></script>
+</head>
+<body class="hx">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header hx-header" data-header>
+    <a class="brand" href="index.html" aria-label="Blueprint Designer home"><span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3zM12 3v8m0 5v5M3 11h9m5 0h4m-9 0a5 5 0 0 1 5 5h-5"/></svg></span><span>blueprint<span class="brand-light">designer</span></span></a>
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    <nav class="main-nav" aria-label="Main">
+      <a href="#story">The story</a>
+      <a href="#build">See it built</a>
+      <a href="#features">Features</a>
+      <a href="#templates">Templates</a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="signup.html" data-guest-only>Get started</a>
+      <a class="btn btn-dark btn-sm" href="dashboard.html">My workspace <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. The story: scroll through the build, like walking up to the house -->
+    <section id="story" class="hx-story" aria-label="From plot to home" data-story>
+      <div class="hx-pin">
+        <div class="hx-layers" aria-hidden="true">
+          <div class="hx-layer is-on" data-layer style="background-image:url('css/story-plot-dusk.png')"></div>
+          <div class="hx-layer" data-layer style="background-image:url('css/story-walls-dusk.png')"></div>
+          <div class="hx-layer" data-layer style="background-image:url('css/story-roof-dusk.png')"></div>
+          <div class="hx-layer" data-layer style="background-image:url('css/hillside.jpg')"></div>
+          <div class="hx-layer" data-layer style="background-image:url('css/interior.jpg')"></div>
+          <div class="hx-shade"></div><div class="hx-grain"></div>
+        </div>
+
+        <div class="hx-copy">
+          <p class="hx-kicker"><i></i><span data-chapter-kicker>01 — The plot</span></p>
+          <h1 class="hx-title" data-chapter-title>It all begins <em>with the land.</em></h1>
+          <p class="hx-lede" data-chapter-text>Tell us the size of your plot and the rooms you need. Blueprint Designer measures the site, keeps the setbacks clear and starts from solid ground.</p>
+          <div class="hx-cta">
+            <a class="btn btn-dark" href="requirements.html">Start designing <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-glass" href="#build">Watch a home build</a>
+          </div>
+        </div>
+
+        <div class="hx-foot">
+          <dl class="hx-telemetry">
+            <div><dt>Plot</dt><dd data-tel="0">40 × 60 ft</dd></div>
+            <div><dt>Rooms</dt><dd data-tel="1">—</dd></div>
+            <div><dt>Checks</dt><dd data-tel="2">0 / 6</dd></div>
+          </dl>
+          <ol class="hx-rail" aria-label="Chapters">
+            <li><button type="button" data-chapter="0" aria-current="step"><span>01</span>Plot</button></li>
+            <li><button type="button" data-chapter="1"><span>02</span>Walls</button></li>
+            <li><button type="button" data-chapter="2"><span>03</span>Roof</button></li>
+            <li><button type="button" data-chapter="3"><span>04</span>Home</button></li>
+            <li><button type="button" data-chapter="4"><span>05</span>Inside</button></li>
+            <li class="hx-rail-bar" aria-hidden="true"><i data-rail-fill></i></li>
+          </ol>
+          <div class="hx-plan" aria-hidden="true">
+            <svg viewBox="0 0 41 46"><rect class="plot" x=".5" y=".5" width="40" height="45"/>
+              <rect x="3" y="3" width="11" height="11" data-plan-room/><rect x="14" y="3" width="4.5" height="8" data-plan-room/><rect x="18.5" y="3" width="9.5" height="11" data-plan-room/><rect x="28" y="3" width="10" height="11" data-plan-room/>
+              <rect x="3" y="14" width="35" height="4" data-plan-room/><rect x="3" y="18" width="15" height="13" data-plan-room/><rect x="18" y="18" width="6" height="8" data-plan-room/><rect x="24" y="18" width="14" height="10" data-plan-room/>
+              <rect x="21" y="28" width="17" height="9" data-plan-room/><rect x="11" y="31" width="10" height="12" data-plan-room/><rect x="21" y="37" width="17" height="6" data-plan-room/></svg>
+            <span>Plan index<br><b data-plan-label>Survey</b></span>
+          </div>
+        </div>
+        <p class="hx-scrollcue" aria-hidden="true"><span></span>Scroll</p>
+      </div>
+      <!-- chapter text (read by home.js; also readable without JavaScript) -->
+      <ol class="hx-chapters" data-chapters>
+        <li data-kicker="01 — The plot" data-title="It all begins |with the land." data-tel='["40 × 60 ft","—","0 / 6"]' data-plan="Survey">Tell us the size of your plot and the rooms you need. Blueprint Designer measures the site, keeps the setbacks clear and starts from solid ground.</li>
+        <li data-kicker="02 — The structure" data-title="Wall by wall, |it takes shape." data-tel='["40 × 60 ft","11 rooms","3 / 6"]' data-plan="Walls">Rooms snap to a two-foot grid. Doors join them, windows open the outside walls, and every room is checked against NBC 2016 minimum sizes as you go.</li>
+        <li data-kicker="03 — The roof" data-title="Finished, |by design." data-tel='["40 × 60 ft","11 rooms","6 / 6"]' data-plan="Checked">Six design checks run on every change – sizes, overlaps, doors, the plot edge and a walk from the front door to every room.</li>
+        <li data-kicker="04 — The home" data-title="The keys |are yours." data-tel='["1,584 sq ft","11 rooms","6 / 6"]' data-plan="Furnished">Furnish it, cost it and download a clean PDF sheet with the room schedule – ready for your architect, your family or your class.</li>
+        <li data-kicker="05 — Inside" data-title="Come in, |stay a while." data-tel='["1,584 sq ft","Walk mode","6 / 6"]' data-plan="Walk-through">Step inside in 3D. Walk room to room at eye height, look around and see the light through the windows before anything is built.</li>
+      </ol>
+    </section>
+
+    <!-- 2. A real plan builds itself in the 3D engine as you scroll -->
+    <section id="build" class="hx-build" aria-label="A home builds itself in 3D" data-build>
+      <div class="hx-build-pin">
+        <div class="hx-build-copy">
+          <p class="eyebrow gold">Live in your browser</p>
+          <h2>Built from <em>a real plan.</em></h2>
+          <p class="hx-build-sub">This isn’t a video. It’s the same 3D engine you get in the editor, building one of our 113 layouts as you scroll.</p>
+          <ol class="hx-steps" data-build-steps>
+            <li><b>01</b><span><strong>Plot &amp; setbacks</strong>The site is measured and the buildable area marked.</span></li>
+            <li><b>02</b><span><strong>Floors laid</strong>Every room on a two-foot grid, coloured by use.</span></li>
+            <li><b>03</b><span><strong>Walls rise</strong>Walls follow the room edges, with door openings cut in.</span></li>
+            <li><b>04</b><span><strong>Doors &amp; windows</strong>Glazing on outside walls brings daylight to habitable rooms.</span></li>
+            <li><b>05</b><span><strong>Furnished</strong>Beds, sofas and kitchens placed to fit each room.</span></li>
+            <li><b>06</b><span><strong>Roof on · 6/6 checks</strong>Every check passed – open it, change it, walk through it.</span></li>
+          </ol>
+          <a class="btn btn-dark" href="templates.html">Open this layout ↗</a>
+        </div>
+        <div class="hx-build-stage">
+          <canvas data-build-canvas aria-label="3D model of the Conservatory 2500 layout being built"></canvas>
+          <img class="hx-build-fallback" src="css/story-roof-dusk.png" alt="Illustration of a finished two-storey house" hidden data-build-fallback>
+          <div class="hx-build-meta"><span data-build-name>The Conservatory 2500</span><span data-build-progress>0%</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. The keys are yours -->
+    <section class="hx-keys reveal-group" aria-label="Start designing">
+      <div class="hx-keys-copy">
+        <p class="eyebrow gold">Your turn</p>
+        <h2>The keys <em>are yours.</em></h2>
+        <p>Describe the home you want in plain words – “30×40 east-facing, 2BHK with attached bathrooms, pooja room in the north-east”. You get three layouts, each checked, with every requirement ticked off.</p>
+        <div class="hx-cta"><a class="btn btn-dark" href="requirements.html">Start your design ↗</a><a class="btn btn-glass" href="signup.html" data-guest-only>Create a free account</a></div>
+        <p class="hx-fine">Free to try · works without an account · saves to the cloud when you sign in</p>
+      </div>
+      <figure class="hx-keys-art" data-tilt><img src="css/hillside.jpg" alt="Modern hillside villa with a long pool at dusk" loading="lazy"><figcaption>Designed in Blueprint · Hillside 3BHK</figcaption></figure>
+    </section>
+
+    <!-- 4. Everything under one roof: a 3D card carousel -->
+    <section id="features" class="hx-features" aria-label="Features">
+      <header class="hx-head reveal-group">
+        <p class="eyebrow gold">The toolkit</p>
+        <h2>Everything, <em>under one roof.</em></h2>
+      </header>
+      <div class="hx-coverflow" data-coverflow tabindex="0" aria-roledescription="carousel" aria-label="Features – use the arrow keys">
+        <article class="cf-card"><img src="css/drawing-0.svg" alt=""><div><span>01</span><h3>Requirements, meet the right plan</h3><p>Plot size, rooms and parking in – 113 layouts ranked for you out.</p></div></article>
+        <article class="cf-card"><img src="css/drawing-1.svg" alt=""><div><span>02</span><h3>An editor that feels like paper</h3><p>Drag rooms, slide doors along walls, split a room, move a wall.</p></div></article>
+        <article class="cf-card"><img src="css/drawing-2.svg" alt=""><div><span>03</span><h3>Validate before you build</h3><p>Six checks on every change, with one-click fixes that never break something else.</p></div></article>
+        <article class="cf-card"><img src="css/drawing-3.svg" alt=""><div><span>04</span><h3>AI that listens</h3><p>Qwen reads your words; the plan engine draws and checks. Nothing you didn’t ask for slips in unlabelled.</p></div></article>
+        <article class="cf-card"><img src="css/drawing-4.svg" alt=""><div><span>05</span><h3>Walk through it in 3D</h3><p>Orbit, cut away the walls, put the roof on – or step inside at eye height.</p></div></article>
+        <article class="cf-card cf-photo"><img src="css/interior.jpg" alt=""><div><span>06</span><h3>Yours, everywhere</h3><p>Cloud saving with Supabase, a PDF sheet for every plan, and it works offline.</p></div></article>
+      </div>
+      <div class="cf-nav"><button type="button" data-cf="-1" aria-label="Previous feature">←</button><output data-cf-count>01 / 06</output><button type="button" data-cf="1" aria-label="Next feature">→</button></div>
+    </section>
+
+    <!-- 5. How it works -->
+    <section id="how" class="hx-how reveal-group" aria-label="How it works">
+      <header class="hx-head"><p class="eyebrow gold">Four steps</p><h2>From an idea <em>to a plan.</em></h2></header>
+      <ol class="hx-timeline">
+        <li><b>01</b><h3>Tell us what you need</h3><p>Plot size, bedrooms, bathrooms – or describe it in a sentence.</p></li>
+        <li><b>02</b><h3>Pick a starting point</h3><p>A ranked layout, three AI options, or a blank plot.</p></li>
+        <li><b>03</b><h3>Make it yours</h3><p>Move, resize, furnish. Undo anything.</p></li>
+        <li><b>04</b><h3>Check it, walk it, share it</h3><p>6/6 checks, a 3D walk-through and a PDF to take with you.</p></li>
+      </ol>
+    </section>
+
+    <!-- 6. Templates -->
+    <section id="templates" class="hx-templates" aria-label="Templates">
+      <header class="hx-head hx-head-row reveal-group">
+        <div><p class="eyebrow gold">The collection</p><h2>Find a layout <em>that feels like you.</em></h2></div>
+        <a class="btn btn-glass" href="templates.html">All 113 layouts ↗</a>
+      </header>
+      <div class="hx-tgrid reveal-group">
+        <a class="hx-tcard" href="templates.html" data-tilt><span class="hx-tart" data-template-preview="T013"></span><span class="hx-ttag">2 BHK</span><strong>The Clover 2BHK</strong><small>2 bed · 2 bath · 28 × 30 ft</small></a>
+        <a class="hx-tcard" href="templates.html" data-tilt><span class="hx-tart" data-template-preview="T055"></span><span class="hx-ttag">Vastu-oriented</span><strong>West-Facing 30×40</strong><small>2 bed · 2 bath · 30 × 40 ft</small></a>
+        <a class="hx-tcard" href="templates.html" data-tilt><span class="hx-tart" data-template-preview="T025"></span><span class="hx-ttag">Family 3 BHK</span><strong>The Cornerstone 1420</strong><small>3 bed · 2 bath · 35 × 40 ft</small></a>
+        <a class="hx-tcard" href="templates.html" data-tilt><span class="hx-tart" data-template-preview="T043"></span><span class="hx-ttag">Courtyard</span><strong>The Cloister 1380</strong><small>2 bed · 2 bath · 34 × 40 ft</small></a>
+        <a class="hx-tcard" href="templates.html" data-tilt><span class="hx-tart" data-template-preview="T067"></span><span class="hx-ttag">Work from home</span><strong>Co-Live &amp; Work 1500</strong><small>3 bed · 3 bath · 30 × 50 ft</small></a>
+        <a class="hx-tcard" href="templates.html" data-tilt><span class="hx-tart" data-template-preview="T085"></span><span class="hx-ttag">Villas</span><strong>The Conservatory 2500</strong><small>3 bed · 3 bath · 50 × 50 ft</small></a>
+      </div>
+    </section>
+
+    <!-- 7. Numbers -->
+    <section id="about" class="hx-numbers" aria-label="About Blueprint Designer">
+      <div class="hx-numbers-bg" aria-hidden="true"></div>
+      <div class="hx-numbers-in reveal-group">
+        <div class="hx-numbers-copy">
+          <p class="eyebrow gold">Built on rules</p>
+          <h2>Rooted in <em>real standards.</em></h2>
+          <p>Room sizes follow the National Building Code of India 2016 minimums. The AI can only use what you wrote – every requirement it reads is matched to your own words, and the plan engine checks every layout before you see it.</p>
+        </div>
+        <dl class="hx-stats">
+          <div><dt>Layouts to start from</dt><dd data-count="113">113</dd></div>
+          <div><dt>Design checks on every change</dt><dd data-count="6">6</dd></div>
+          <div><dt>Year of the NBC minimums</dt><dd data-count="2016">2016</dd></div>
+          <div><dt>Things to install</dt><dd data-count="0">0</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 8. Call to action -->
+    <section class="hx-final reveal-group" aria-label="Get started">
+      <p class="eyebrow gold">Your home starts on paper</p>
+      <h2>Ready to <em>break ground?</em></h2>
+      <a class="btn btn-dark btn-lg" href="requirements.html">Start your first design ↗</a>
+    </section>
+  </main>
+
+  <footer class="hx-footer">
+    <div class="hx-footer-row">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3zM12 3v8m0 5v5M3 11h9m5 0h4m-9 0a5 5 0 0 1 5 5h-5"/></svg></span><span>blueprint<span class="brand-light">designer</span></span></a>
+      <nav aria-label="Footer"><a href="requirements.html">New plan</a><a href="templates.html">Templates</a><a href="dashboard.html">Workspace</a><a href="login.html">Log in</a><a href="signup.html">Sign up</a></nav>
+      <small>© <span data-year>2026</span> Blueprint Designer · A conceptual planning tool – have a licensed professional review any plan before you build.</small>
+    </div>
+    <p class="hx-wordmark" aria-hidden="true">BLUEPRINT</p>
+  </footer>
+<div class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

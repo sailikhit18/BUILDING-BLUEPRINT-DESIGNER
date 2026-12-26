@@ -1,0 +1,13 @@
+{
+  "name": "blueprint-designer",
+  "version": "8.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Blueprint Designer – home floor-plan designer. frontend/ (static site), backend/ (Node server + Qwen proxy), database/ (Supabase).",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node backend/server.mjs",
+    "dev": "node --watch backend/server.mjs",
+    "test": "node tests/run-ai-tests.cjs && node tests/grounding-and-scenes.mjs && node tests/brief-fidelity.mjs && node tests/qwen-required.mjs && node tests/server.test.mjs"
+  }
+}
