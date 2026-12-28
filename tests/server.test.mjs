@@ -39,6 +39,11 @@ try {
   const cfg = await (await fetch(base + "/api/config")).json();
   assert.equal(cfg.aiEnabled, true); assert.equal(cfg.aiModel, "qwen-test");
   assert(!JSON.stringify(cfg).includes("test-key"));
+  assert.equal(cfg.aiDiagnostic, "");
+  // The unused image-model feature has been removed; it may not call a provider or reserve quota.
+  const beforeRemoved = calls.length;
+  assert.equal((await post({ task: "render" })).status, 400);
+  assert.equal(calls.length, beforeRemoved);
 
   // login required
   let r = await post({ task: "brief", text: "3 bedrooms" }, null);
@@ -97,13 +102,17 @@ try {
   assert(!/approved|compliant/i.test(r.body.text), r.body.text);
 
   // bad key → clear message
-  const bad = spawn(process.execPath, [fileURLToPath(new URL("../backend/server.mjs", import.meta.url))], { env: { ...process.env, PORT: String(port + 1), HOST: "127.0.0.1", QWEN_API_KEY: "wrong", QWEN_BASE_URL: `http://127.0.0.1:${mockPort}/v1`, SUPABASE_URL: `http://127.0.0.1:${mockPort}`, SUPABASE_ANON_KEY: "anon" }, stdio: ["ignore", "pipe", "pipe"] });
+  const bad = spawn(process.execPath, [fileURLToPath(new URL("../backend/server.mjs", import.meta.url))], { env: { ...process.env, PORT: String(port + 1), HOST: "127.0.0.1", QWEN_API_KEY: "wrong", QWEN_BASE_URL: `http://127.0.0.1:${mockPort}/v1/chat/completions/`, SUPABASE_URL: `http://127.0.0.1:${mockPort}/`, SUPABASE_ANON_KEY: "anon" }, stdio: ["ignore", "pipe", "pipe"] });
   await new Promise((res) => bad.stdout.once("data", res));
   const rb = await fetch(`http://127.0.0.1:${port + 1}/api/ai`, { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer good-token" }, body: JSON.stringify({ task: "brief", text: "2 bedrooms" }) });
   const jb = await rb.json();
   assert.equal(rb.status, 502); assert.match(jb.error, /API key/);
+  assert.equal(jb.code, "provider-auth"); assert.equal(jb.providerStatus, 401);
+  assert.equal(calls.filter(call => call.url === "/v1/chat/completions" && call.auth === "Bearer wrong").length, 1);
   const hb = await (await fetch(`http://127.0.0.1:${port + 1}/api/health?qwen=1`)).json();
   assert.equal(hb.qwen.liveTest, undefined); assert.equal(hb.supabase.schema, "projects table found");
+  assert.equal(hb.qwen.status, "provider-authentication-failed");
+  assert.equal(hb.aiVerified, false); assert(!JSON.stringify(hb).includes("wrong"));
   bad.kill();
 
   // health with a working key
@@ -112,10 +121,14 @@ try {
   assert.equal(calls.filter(call => call.url === "/v1/chat/completions").length, beforeHealth);
   nextReply = { ok: true };
   assert.equal(h.supabase.reachable, true);
+  assert.equal(h.qwen.status, "last-request-succeeded"); assert.equal(h.aiVerified, true);
 
   // static files: site, 404, no path escape
   assert.equal((await fetch(base + "/")).status, 200);
   assert.equal((await fetch(base + "/editor.html")).status, 200);
+  const editorPage = await (await fetch(base + "/editor.html")).text();
+  assert.match(editorPage, /data-3d-canvas/);
+  assert.doesNotMatch(editorPage, /data-render-room|data-render-result|data-render-style/);
   assert.equal((await fetch(base + "/nope.html")).status, 404);
   assert.equal((await fetch(base + "/%2e%2e/backend/.env.example")).status, 404);
   assert.equal((await fetch(base + "/api/ai")).status, 405);

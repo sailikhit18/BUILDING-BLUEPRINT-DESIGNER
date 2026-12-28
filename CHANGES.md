@@ -1,3 +1,9 @@
+# AI-only repair update
+
+- Live health diagnostic identified an HTTP 401 provider authentication error; follow AI-FIX.md to correct Render credentials.
+- Improved endpoint normalization, provider error reporting, frontend response verification and service-worker cache version.
+- Removed the unavailable optional AI photo-style render panel; normal 3D viewer and all other features retained.
+
 # Blueprint Designer – what changed
 
 ## v8 (22 Dec 2026) – professional site, AI that sticks to your words, Render deployment

@@ -11,7 +11,7 @@ const context = vm.createContext({
   AbortSignal,
   fetch: async () => {
     if (delay) await new Promise(resolve => { release = resolve; });
-    return { ok: status === 200, status, json: async () => reply };
+    return { ok: status === 200, status, json: async () => status === 200 ? { source: "Qwen", ...reply } : reply };
   },
 });
 for (const name of ["catalog", "plan-core", "iso-icons", "template-layouts", "templates", "ai"]) {

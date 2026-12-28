@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/css/plan.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found — Blueprint Designer</title>
+<link rel="stylesheet" href="/css/styles.css">
+<link rel="stylesheet" href="/css/pages.css">
+<style>
+  main { min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 24px; }
+  .code { font: 800 clamp(96px, 20vw, 220px)/.85 var(--font); letter-spacing: -.07em; background: linear-gradient(180deg, rgba(245,242,235,.25), transparent); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  h1 { font-size: clamp(30px, 4vw, 48px); margin: 10px 0 12px; }
+  p { color: var(--muted); margin: 0 0 26px; }
+  .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+</style>
+</head>
+<body class="app-page">
+<main><div><div class="code">404</div><h1>This room isn’t <em>on the plan.</em></h1><p>The page you’re looking for doesn’t exist or has moved.</p>
+<div class="row"><a class="btn btn-dark" href="/">Back to home</a><a class="btn btn-outline" href="/dashboard.html">My workspace</a></div></div></main>
+<div class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

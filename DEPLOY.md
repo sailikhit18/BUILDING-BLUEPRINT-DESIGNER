@@ -55,7 +55,7 @@ Add the following in **Render → your service → Environment**. Use the values
 | AI_DAILY_LIMIT | Optional; default 100 requests per signed-in user in a rolling 24-hour period |
 | AI_ALLOW_GUESTS | `false`, requiring a Supabase login for AI |
 
-The server appends `/chat/completions` to QWEN_BASE_URL. Do not append that segment yourself. Alibaba Cloud API keys are region-specific. Check the provider's current endpoint table and workspace settings. Qwen usage is subject to the provider's pricing and account limits.
+The server accepts the compatible-mode base URL or the complete /chat/completions URL and normalizes it. Use the exact endpoint from the Model Studio workspace; do not guess the region. Alibaba Cloud API keys are region-specific. Check the provider's current endpoint table and workspace settings. Qwen usage is subject to the provider's pricing and account limits.
 
 Save the variables and deploy the commit containing this release. Changing a Render service can make it publicly reachable at its service URL. Keep the Qwen key out of GitHub and browser code.
 
@@ -77,7 +77,7 @@ Replace YOUR-SERVICE in every URL. Keep old Vercel redirect URLs if the old depl
 4. Open **Use AI** and ask a question such as “What size is the living room?” using the exact room name on the canvas. A successful reply is labelled “Interpreted by Qwen”; measurements are calculated from the plan. Try renaming the same room, then use Undo.
 5. If Qwen cannot respond, the chat displays an error rather than using an offline AI. In Render Logs check the request time. An authentication error suggests a wrong key or regional endpoint; a model error suggests a wrong or unavailable model; a quota error may indicate that the Supabase Qwen migration is missing or that the daily limit has been reached.
 
-A configured badge indicates settings are present. Only a successful signed-in request confirms the provider call. AI suggestions and interpretations can still be wrong. Check the room list, dimensions and validation results. The six checks are preliminary geometric checks, not structural certification or local building approval. The 3D room-style image render requires a separate image generation service and is not included in this text-AI integration.
+A configured badge indicates settings are present. Only a successful signed-in request confirms the provider call. AI suggestions and interpretations can still be wrong. Check the room list, dimensions and validation results. The six checks are preliminary geometric checks, not structural certification or local building approval. The optional AI photo-style render panel has been removed. The 3D geometry viewer works without any AI provider. For the confirmed HTTP 401 provider error, follow AI-FIX.md; a working provider key and matching endpoint are required.
 
 References:
 - https://render.com/docs/web-services
