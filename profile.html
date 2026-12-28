@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><style>html{background:#0b0c0e}</style>
+<meta charset="utf-8">
+<link rel="icon" href="css/plan.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" media="print" onload="this.media='all'">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Your profile | Blueprint Designer</title>
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/pages.css">
+<script defer src="js/config.js">
+</script>
+<script defer src="js/backend.js">
+</script>
+<script defer src="js/app.js">
+</script>
+<script defer src="js/profile.js">
+</script>
+<script src="js/appearance.js">
+</script></head><body class="app-page">
+<header class="app-header"><a class="brand" href="index.html" aria-label="Blueprint Designer home"><span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3zM12 3v8m0 5v5M3 11h9m5 0h4m-9 0a5 5 0 0 1 5 5h-5"/></svg></span><span>blueprint<span class="brand-light">designer</span></span></a>
+<nav class="app-nav" aria-label="App"><a href="dashboard.html">Workspace</a><a href="templates.html">Templates</a><a href="requirements.html">New plan</a></nav>
+<div class="app-user"><a class="user-link" href="profile.html" data-account-link title="Your profile"><span class="user-avatar" aria-hidden="true">·</span><span class="user-name"></span></a><a class="btn btn-quiet btn-sm" href="index.html" data-logout>Log out</a></div>
+<button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+</header>
+<main class="profile-wrap">
+<section class="profile-hero">
+  <span id="avatar" class="profile-avatar" aria-hidden="true">·</span>
+  <div><p class="eyebrow">Your account</p><h1>Your <em>profile.</em></h1><p id="profile-status" role="status" class="profile-status"></p></div>
+</section>
+<section id="guest-profile" class="settings-card guest-card" hidden><h2>You’re designing as a guest</h2><p>Your plans are saved in this browser only. Log in or create a free account to keep them in the cloud and use them on any device.</p><div class="row"><a class="btn btn-dark" href="login.html">Log in</a><a class="btn btn-outline" href="signup.html">Create an account</a></div></section>
+<div id="account-settings" class="profile-grid" hidden>
+<form id="details" class="settings-card">
+<h2>Personal details</h2><label class="photo-field">Profile photo<input type="file" id="photo" accept="image/png,image/jpeg,image/webp"></label><label>Your name<input name="name" required maxlength="80" autocomplete="name"></label><div class="two"><label>Location<input name="location" maxlength="120" autocomplete="address-level2"></label><label>Country<input name="country" maxlength="80" autocomplete="country-name"></label></div><label>About yourself<textarea name="bio" maxlength="500" rows="3"></textarea></label><button class="btn btn-dark">Save changes</button>
+</form>
+<div class="profile-side">
+<form id="email-form" class="settings-card">
+<h2>Email address</h2><label>New email<input name="email" required type="email" autocomplete="email"></label><label id="local-password" hidden>Current password<input type="password" name="password" autocomplete="current-password"></label><button class="btn btn-outline">Change email</button>
+</form>
+<section class="settings-card">
+<h2>Account</h2><p class="muted">Log out on this device, or delete your account and everything in it.</p><button id="logout" class="btn btn-outline">Log out</button><details class="danger"><summary>Delete account</summary><p>This permanently removes your account, profile and saved projects. Type DELETE to confirm.</p><input id="confirm-delete" aria-label="Type DELETE"><button type="button" class="btn btn-outline" id="delete">Delete my account</button></details>
+</section>
+</div>
+</div>
+</main><div class="toast" role="status" aria-live="polite"></div>
+</body></html>

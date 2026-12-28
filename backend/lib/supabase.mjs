@@ -5,7 +5,7 @@ import { clientIP } from "./rate-limit.mjs";
 const guestDays = new Map(); // ip -> { day, n }
 
 export async function checkAccess(req, task) {
-  const url = env("SUPABASE_URL"), anon = env("SUPABASE_ANON_KEY");
+  const url = env("SUPABASE_URL").replace(/\/+$/, ""), anon = env("SUPABASE_ANON_KEY");
   const token = String(req.headers.authorization || "").replace(/^Bearer\s+/i, "").trim();
   // Optional demo mode: let visitors who aren't logged in use Qwen, with a small per-IP daily allowance
   if (!token && env("AI_ALLOW_GUESTS") === "true") {
@@ -19,13 +19,16 @@ export async function checkAccess(req, task) {
   if (!token) return { ok: false, status: 401, error: "Log in to use Qwen." };
   const signal = AbortSignal.timeout(6000);
   const who = await fetch(`${url}/auth/v1/user`, { signal, headers: { apikey: anon, Authorization: `Bearer ${token}` } });
-  if (!who.ok) return { ok: false, status: 401, error: "Your session has expired – log in again." };
+  if (!who.ok) return [401, 403].includes(who.status) ? { ok: false, status: 401, error: "Your session has expired or belongs to a different Supabase project - log in again." } : { ok: false, status: 502, error: "Supabase login verification failed - try again shortly." };
   const quota = await fetch(`${url}/rest/v1/rpc/use_qwen_quota`, {
-    method: "POST", signal,
+    method: "POST", signal: AbortSignal.timeout(6000),
     headers: { apikey: anon, Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
     body: JSON.stringify({ p_task: task, p_limit: Number(env("AI_DAILY_LIMIT")) || 100 }),
   });
-  if (!quota.ok) return { ok: false, status: 500, error: "Couldn’t check the AI allowance – run database/schema.sql in Supabase." };
+  if (!quota.ok) {
+    console.warn("Supabase AI allowance check failed:", quota.status);
+    return { ok: false, status: 500, error: "Couldn't check the AI allowance - verify the use_qwen_quota function and Qwen migration in the connected Supabase project." };
+  }
   if ((await quota.json()) !== true) return { ok: false, status: 429, error: "Daily AI allowance used up – try again tomorrow." };
   return { ok: true, who: "user" };
 }

@@ -3,7 +3,7 @@ import fs from "node:fs";
 import vm from "node:vm";
 const dir=new URL("../frontend/js/",import.meta.url);
 let response;
-const ctx=vm.createContext({window:{BP_CONFIG:{aiEndpoint:"/api/ai"}},AbortSignal,fetch:async()=>({ok:true,json:async()=>response})});
+const ctx=vm.createContext({window:{BP_CONFIG:{aiEndpoint:"/api/ai"}},AbortSignal,fetch:async()=>({ok:true,json:async()=>({source:"Qwen",...response})})});
 for(const n of ["catalog","plan-core","iso-icons","template-layouts","templates","view3d","ai"])vm.runInContext(fs.readFileSync(new URL(n+".js",dir),"utf8"),ctx);
 const {BPAI:AI,BPTemplates:T,BPIso:I,BP3D:G,BPCatalog:C}=ctx.window;
 for(const template of T.TEMPLATES){

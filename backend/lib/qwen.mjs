@@ -5,15 +5,32 @@
  */
 import { env } from "./env.mjs";
 
-export const qwenConfigured = () => Boolean(env("QWEN_API_KEY") && env("QWEN_BASE_URL"));
+// Accept either the provider's base URL or its complete chat-completions URL.
+// Never guess a region, silently substitute a provider, or send a key to a redirect.
+export function qwenEndpoint() {
+  const raw = env("QWEN_BASE_URL").replace(/\/+$/, "").replace(/\/chat\/completions$/, "");
+  const url = new URL(raw);
+  if ((url.protocol !== "https:" && !(url.protocol === "http:" && ["localhost", "127.0.0.1"].includes(url.hostname))) ||
+      url.username || url.password || url.search || url.hash) throw new Error("Invalid QWEN_BASE_URL");
+  return raw + "/chat/completions";
+}
+export function qwenConfigIssue() {
+  const key = env("QWEN_API_KEY");
+  if (!key || /^sk-\.{3}$|^your[-_ ]|^<.+>$/i.test(key)) return "Set QWEN_API_KEY to your actual Model Studio API key in Render Environment.";
+  if (!env("QWEN_BASE_URL")) return "Set QWEN_BASE_URL to the OpenAI-compatible endpoint from the same Qwen workspace and region as the key.";
+  try { qwenEndpoint(); } catch { return "QWEN_BASE_URL must be a valid HTTPS OpenAI-compatible API URL, with no query or credentials."; }
+  return "";
+}
+export const qwenConfigured = () => !qwenConfigIssue();
 export const lastCall = { at: 0, ok: null, status: 0, ms: 0, error: "" };
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /** Calls Qwen once (plus one retry on a timeout, 429 or 5xx) and returns the parsed JSON object. */
 export async function askQwen({ system, user, maxTokens = 1400 }) {
-  const base = env("QWEN_BASE_URL").replace(/\/+$/, "");
-  if (!/^https:\/\//.test(base) && !/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//.test(base + "/")) throw Object.assign(new Error("QWEN_BASE_URL must start with https://"), { code: "config" });
+  const issue = qwenConfigIssue();
+  if (issue) throw Object.assign(new Error(issue), { code: "config" });
+  const endpoint = qwenEndpoint();
   const body = JSON.stringify({
     model: env("QWEN_MODEL") || "qwen-plus",
     response_format: { type: "json_object" },
@@ -27,31 +44,35 @@ export async function askQwen({ system, user, maxTokens = 1400 }) {
   for (let attempt = 0; attempt < 2; attempt++) {
     const t0 = Date.now();
     try {
-      const response = await fetch(base + "/chat/completions", {
+      const response = await fetch(endpoint, {
         method: "POST", body, signal: AbortSignal.timeout(22000),
+        redirect: "error",
         headers: { Authorization: "Bearer " + env("QWEN_API_KEY"), "Content-Type": "application/json" },
       });
       Object.assign(lastCall, { at: Date.now(), status: response.status, ms: Date.now() - t0 });
       if (!response.ok) {
-        const detail = (await response.text().catch(() => "")).slice(0, 300);
-        lastErr = Object.assign(new Error(`Qwen HTTP ${response.status}`), { code: "http", status: response.status, detail });
-        console.warn("Qwen HTTP", response.status);
-        if (response.status === 429 || response.status >= 500) { await sleep(700); continue; }
-        throw lastErr;
+        // Do not expose upstream response bodies: they may contain request data or credentials.
+        await response.body?.cancel().catch(() => {});
+        throw Object.assign(new Error(`Qwen HTTP ${response.status}`), { code: "http", status: response.status });
       }
       const data = await response.json();
-      const text = data.choices?.[0]?.message?.content || "";
-      const json = JSON.parse(text.replace(/^```(?:json)?\s*|\s*```$/g, ""));
+      const text = data.choices?.[0]?.message?.content;
+      if (typeof text !== "string" || !text.trim()) throw Object.assign(new Error("Empty model reply"), { code: "shape" });
+      const json = JSON.parse(text.trim().replace(/^```(?:json)?\s*|\s*```$/gi, ""));
       if (!json || typeof json !== "object" || Array.isArray(json)) throw Object.assign(new Error("Reply was not a JSON object"), { code: "shape" });
       Object.assign(lastCall, { ok: true, error: "" });
       return json;
     } catch (err) {
-      lastErr = err.code ? err : Object.assign(err, { code: err.name === "TimeoutError" ? "timeout" : err instanceof SyntaxError ? "json" : "network" });
-      Object.assign(lastCall, { at: Date.now(), ok: false, error: `${lastErr.code}: ${lastErr.message}`.slice(0, 200) });
-      if (lastErr.code === "http" && !(lastErr.status === 429 || lastErr.status >= 500)) break;
-      if (lastErr.code === "config") break;
-      if (attempt === 0 && (lastErr.code === "timeout" || lastErr.code === "network")) { await sleep(500); continue; }
-      if (attempt === 0 && lastErr.code === "json") continue;
+      // DOMException.code is numeric and read-only; classify explicitly.
+      const code = ["http", "config", "shape"].includes(err?.code) ? err.code :
+        err?.name === "TimeoutError" || err?.name === "AbortError" ? "timeout" :
+        err instanceof SyntaxError ? "json" : "network";
+      lastErr = Object.assign(new Error(code === "http" ? `Qwen HTTP ${err.status}` : `Qwen ${code}`), { code, status: err.status });
+      Object.assign(lastCall, { at: Date.now(), status: code === "http" ? err.status : 0, ms: Date.now() - t0, ok: false, error: lastErr.message });
+      console.warn("Qwen request failed:", code, code === "http" ? err.status : "");
+      // Never retry credentials, model names or malformed requests. Retry a transient failure once.
+      if (attempt === 0 && (["timeout", "network", "json"].includes(code) || (code === "http" && (err.status === 429 || err.status >= 500)))) { await sleep(500); continue; }
+      break;
     }
   }
   throw lastErr;

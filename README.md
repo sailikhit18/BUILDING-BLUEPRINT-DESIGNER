@@ -2,6 +2,8 @@
 
 Design a home floor plan in the browser: describe it in plain words or start from one of 113 layouts, edit rooms, walls, doors and furniture, run six design checks, walk through it in 3D and download a PDF sheet.
 
+**AI troubleshooting:** see [AI-FIX.md](AI-FIX.md) for the confirmed live HTTP 401 error and its remedy. The unavailable photo-style AI render has been removed; regular 3D is unchanged.
+
 **Deploy it:** follow [DEPLOY.md](DEPLOY.md) (Supabase + Qwen + Render, step by step).
 **Run it locally:** `npm start` → http://localhost:4173 (Node 20+, no `npm install` needed).
 
